@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="in-01.ico" type="image/x-icon">
+  <title>Infinity School - Visual Art Creative Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    #range-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header, #about, #aluno, .depoimentos, footer {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-area">
+      <a href="infinity.html">
+        <img src="https://infinityschool.com.br/wp-content/uploads/2019/10/in-01.png" alt="Logo" class="logo">
+        <span class="brand">Infinity School</span>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="cursos.html">Meus Cursos</a>
+      <a href="#"><i class="fas fa-search"></i> Buscar</a>
+    </nav>
+
+    <div class="auth-buttons">
+      <a href="entrar.html" class="btn-login">Entrar</a>
+      <a href="conta.html" class="btn-signup">Criar Conta</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="overlay">
+      <h1>Aqui, Criatividade vira Profissão</h1>
+      <p>Construa o futuro. Comece na Infinity School.</p>
+      <a href="cursos.html" class="btn">Conheça os Cursos</a>
+    </div>
+  </section>
+
+  <!-- Canvas animado -->
+  <canvas id="range-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sobre a Infinity -->
+  <section id="about">
+    <h2>O que é a Infinity School?</h2>
+    <p>
+      A <span style="color:#ba1d0a;font-weight:bold;">Infinity School</span> é um espaço de aprendizado moderno e inovador, 
+      focado em tecnologia, criatividade e inovação. Nosso objetivo é preparar 
+      você para os desafios do futuro através de uma metodologia prática, imersiva 
+      e conectada com o mercado.
+    </p>
+
+    <div class="grid about-grid">
+      <div>
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg>
+        </div>
+        <h3>Aprendizado Rápido</h3>
+        <p>Cursos dinâmicos que aceleram seu crescimento na área de tecnologia.</p>
+      </div>
+      <div>
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-3 13v3h6v-3a7 7 0 0 0-3-13z"/></svg>
+        </div>
+        <h3>Metodologia Inovadora</h3>
+        <p>Aprenda com projetos práticos, resolvendo problemas reais do mercado.</p>
+      </div>
+      <div>
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2" fill="none"/><path d="M2 12h20M12 2v20" stroke="#fff" stroke-width="2"/></svg>
+        </div>
+        <h3>Comunidade Global</h3>
+        <p>Faça parte de uma rede de estudantes e profissionais conectados no mundo todo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ser aluno Infinity -->
+  <section id="aluno">
+    <h2>O que é ser aluno Infinity?</h2>
+    <p>Na Infinity, você aprende fazendo, experimentando e criando projetos reais.</p>
+
+    <div class="aluno-grid">
+      <div>
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#fff" stroke-width="2" fill="none"/><circle cx="16" cy="8" r="1.5" fill="#fff"/><circle cx="12" cy="12" r="1.5" fill="#fff"/><circle cx="8" cy="16" r="1.5" fill="#fff"/></svg>
+        </div>
+        <h3>Se ama criar</h3>
+        <p>Você é Infinity se a criatividade é sua maior paixão.</p>
+      </div>
+      <div>
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff" viewBox="0 0 24 24"><path d="M3 21l12-12M14 2l8 8-4 4-8-8 4-4z" stroke="#fff" stroke-width="2" fill="none"/></svg>
+        </div>
+        <h3>Se aprende fazendo</h3>
+        <p>Projetos práticos que transformam teoria em experiência real.</p>
+      </div>
+      <div>
+        <div class="icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#fff" viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5 2 7-6-4-6 4 2-7L2 9h7z"/></svg>
+        </div>
+        <h3>Se quer transformar o mundo</h3>
+        <p>Estudantes que buscam impacto real através da criatividade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section id="depoimentos">
+    <div class="container">
+      <h2>O que nossos alunos dizem</h2>
+      <div class="depoimentos-grid">
+        <div class="depoimento-card">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Maria">
+          <p>"Estudar na Infinity mudou minha forma de ver a criatividade!"</p>
+          <div class="rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <span>- Maria, Aluna de Design</span>
+        </div>
+        <div class="depoimento-card">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="João Buosi">
+          <p>"Aprendi programação com projetos reais, foi incrível!"</p>
+          <div class="rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <span>- João Buosi, Aluno de Programação</span>
+        </div>
+        <div class="depoimento-card">
+          <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Carlos">
+          <p>"Os professores são atenciosos e a metodologia é prática!"</p>
+          <div class="rating">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <span>- Carlos, Aluno de Marketing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato / Footer -->
+  <footer id="contato">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h3>Fale Conosco</h3>
+        <p>Email: <a href="mailto:contato@infinityschool.com">contato@infinityschool.com</a></p>
+        <p>Telefone: <a href="tel:+5511999999999">(11) 99999-9999</a></p>
+        <p><a href="#contato">Fale Conosco</a></p>
+      </div>
+      <div class="footer-section">
+        <h3>Estamos Aqui</h3>
+        <p>Endereço: infinity - Av. Paulista, 982 - São Paulo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script do canvas animado -->
+  <script src="script.js"></script>
+</body>
+</html>

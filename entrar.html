@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity School - Visual Art Creative Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+    }
+    section {
+      padding: 120px 10%;
+      text-align: center;
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #ba1d0a;
+    }
+    p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    .form-relatorio {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .form-relatorio label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .form-relatorio input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .form-relatorio input:focus {
+      outline: 2px solid #fff;
+    }
+
+    /* Linha com checkbox e esqueci senha */
+    .options-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .options-row .checkbox-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .options-row .checkbox-container input {
+      width: 16px;
+      height: 16px;
+    }
+    .options-row a {
+      color: #ba1d0a;
+      text-decoration: none;
+    }
+    .options-row a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-login {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ba1d0a, #7a1207);
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-login:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(186,29,10,0.7);
+    }
+    .criar-conta {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .criar-conta a {
+      color: #ba1d0a;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .criar-conta a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-area">
+      <a href="infinity.html">
+        <img src="https://infinityschool.com.br/wp-content/uploads/2019/10/in-01.png" alt="Logo" class="logo">
+        <span class="brand">Infinity School</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Conteúdo -->
+  <section>
+    <h2>Entrar</h2>
+    <p>Faça login para acessar seus relatórios e cursos.</p>
+
+    <form id="loginForm" class="form-relatorio">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="seuemail@dominio.com" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" placeholder="••••••••" required>
+
+      <div class="options-row">
+        <div class="checkbox-container">
+          <input type="checkbox" id="lembrar">
+          <label for="lembrar">Continuar conectado</label>
+        </div>
+        <a href="#">Esqueci minha senha</a>
+      </div>
+
+      <button type="submit" class="btn-login">Entrar</button>
+
+      <div class="criar-conta">
+        Ainda não tem cadastro? <a href="conta.html">Crie uma conta</a>
+      </div>
+    </form>
+  </section>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const emailInput = document.getElementById('email');
+    const senhaInput = document.getElementById('senha');
+    const lembrar = document.getElementById('lembrar');
+
+    window.addEventListener('load', () => {
+      if(localStorage.getItem('userEmail')) emailInput.value = localStorage.getItem('userEmail');
+      if(localStorage.getItem('userSenha')) senhaInput.value = atob(localStorage.getItem('userSenha'));
+      if(localStorage.getItem('lembrar') === 'true') lembrar.checked = true;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value;
+      const senha = senhaInput.value;
+
+      if(lembrar.checked){
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userSenha', btoa(senha));
+        localStorage.setItem('lembrar', 'true');
+      } else {
+        localStorage.removeItem('userEmail');
+        localStorage.removeItem('userSenha');
+        localStorage.setItem('lembrar', 'false');
+      }
+
+      // Redireciona para a plataforma externa
+      window.location.href = 'https://infinityschool.eadplataforma.app/resume/#aba-courses';
+    });
+  </script>
+
+</body>
+</html>

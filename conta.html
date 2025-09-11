@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinity School - Visual Art Creative Center</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #0d0d0d;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+    }
+    section {
+      padding: 120px 10%;
+      text-align: center;
+    }
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #ba1d0a;
+    }
+    p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    .form-relatorio {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: left;
+    }
+    .form-relatorio label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .form-relatorio input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: none;
+      background-color: #1a1a1a;
+      color: #fff;
+    }
+    .form-relatorio input:focus {
+      outline: 2px solid #fff;
+    }
+    .checkbox-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    .checkbox-container input {
+      width: 16px;
+      height: 16px;
+    }
+    .checkbox-container a {
+      color: #ba1d0a;
+      text-decoration: none;
+      margin-left: 5px;
+    }
+    .checkbox-container a:hover {
+      text-decoration: underline;
+    }
+
+    .btn-criar {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border-radius: 30px;
+      background: linear-gradient(45deg, #ba1d0a, #7a1207);
+      color: #fff;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-criar:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(186,29,10,0.7);
+    }
+
+    .ja-tem-conta {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .ja-tem-conta a {
+      color: #ba1d0a;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .ja-tem-conta a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo-area">
+      <a href="infinity.html">
+        <img src="https://infinityschool.com.br/wp-content/uploads/2019/10/in-01.png" alt="Logo" class="logo">
+        <span class="brand">Infinity School</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Conteúdo -->
+  <section>
+    <h2>Criar Conta</h2>
+    <p>Preencha seus dados para criar sua conta na Infinity School.</p>
+
+    <form id="criarForm" class="form-relatorio">
+      <label for="nome">Nome</label>
+      <input type="text" id="nome" placeholder="Seu nome completo" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="seuemail@dominio.com" required>
+
+      <label for="telefone">Telefone</label>
+      <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" placeholder="••••••••" required>
+
+      <div class="checkbox-container">
+        <input type="checkbox" id="termos" required>
+        <label for="termos">Aceito os <a href="#">Termos e Condições de Uso</a></label>
+      </div>
+
+      <button type="submit" class="btn-criar">Criar Conta</button>
+
+      <div class="ja-tem-conta">
+        Já tem cadastro? <a href="entrar.html">Entre na sua conta</a>
+      </div>
+    </form>
+  </section>
+
+  <script>
+    const form = document.getElementById('criarForm');
+    const nomeInput = document.getElementById('nome');
+    const emailInput = document.getElementById('email');
+    const telefoneInput = document.getElementById('telefone');
+    const senhaInput = document.getElementById('senha');
+    const termos = document.getElementById('termos');
+
+    window.addEventListener('load', () => {
+      if(localStorage.getItem('nome')) nomeInput.value = localStorage.getItem('nome');
+      if(localStorage.getItem('email')) emailInput.value = localStorage.getItem('email');
+      if(localStorage.getItem('telefone')) telefoneInput.value = localStorage.getItem('telefone');
+      if(localStorage.getItem('senha')) senhaInput.value = atob(localStorage.getItem('senha'));
+      if(localStorage.getItem('termos') === 'true') termos.checked = true;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      localStorage.setItem('nome', nomeInput.value);
+      localStorage.setItem('email', emailInput.value);
+      localStorage.setItem('telefone', telefoneInput.value);
+      localStorage.setItem('senha', btoa(senhaInput.value));
+      localStorage.setItem('termos', termos.checked);
+
+      // Aqui você pode redirecionar ou mostrar mensagem de sucesso
+      alert('Conta criada com sucesso! Você será redirecionado para o login.');
+      window.location.href = 'https://infinityschool.eadplataforma.app/resume/#aba-courses';
+    });
+  </script>
+
+</body>
+</html>
